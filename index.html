@@ -528,6 +528,39 @@
             <li>Jumper from LM324 Pin 6 or Pin 7 → Pin 3.</li>
           </ul>
         </li>
+        <li>
+          <h3>8. Transistors, Feedback &amp; Transient Voltage Spike Protection</h3>
+          <p style="margin-bottom:8px;font-size:0.95rem;color:#555;line-height:1.8;">For the black plastic transistors(TO-92 package), flat side facing you: Left = Emitter, Middle = Base, Right = Collector*</p>
+          <p style="margin-bottom:8px;font-size:0.95rem;color:#555;line-height:1.8;"><em>*Double check the pinout for the transistors you'll be using.</em></p>
+          <p style="margin-bottom:8px;font-size:0.95rem;color:#555;line-height:1.8;"><strong>Q1 &amp; Q2 → 2N2222 or 2N3904</strong></p>
+          <ul style="margin-top:8px;padding-left:20px;font-size:0.95rem;color:#555;line-height:1.8;">
+            <li>Connect R9 = 1.5 kΩ [🟫🟩🟥] from Q1 Emitter (Left leg) to the Main Ground rail.</li>
+            <li>Connect IC LM324 Pin 2 to Q1 Emitter (Left leg)</li>
+            <li>Connect Q2 Emitter (Left leg) to Q1 Collector / Right leg.</li>
+            <li>Connect R6 = 10 kΩ [🟫⬛🟧] from IC LM324 Pin 1 to Q1 Base (Middle leg)</li>
+            <li>Connect C8 = 0.1 µF ceramic, code 104 directly between IC LM324 Pin 1 and IC LM324 Pin 2.</li>
+            <li>Connect D4 = 1N4148 diode
+              <ul style="margin-top:4px;padding-left:20px;list-style:disc;">
+                <li>No band (anode) → Q2 Collector (Right leg)</li>
+                <li>banded side (Cathode) → +V rail</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h3>9. Protection Bias, Output &amp; Ammeter</h3>
+          <ul style="margin-top:8px;padding-left:20px;font-size:0.95rem;color:#555;line-height:1.8;">
+            <li>Connect R8 = 56 kΩ [🟩🟦🟧] from the +V rail to Q2 Base (Middle leg)</li>
+            <li>Connect R7 = 13 kΩ [🟫🟧🟧] from Q2 Base (Middle leg) to the Main Ground rail.</li>
+            <li>Connect the multimeter/ammeter:
+              <ul style="margin-top:4px;padding-left:20px;list-style:disc;">
+                <li>Red wire → +V power rail</li>
+                <li>Black wire → return electrode wire</li>
+              </ul>
+            </li>
+            <li>Connect the electrolysis needle probe wire to Q2 Collector( Right leg).</li>
+          </ul>
+        </li>
       </ol>
     </div>
   </section>
